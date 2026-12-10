@@ -230,7 +230,7 @@ testPerformanceData$obs <- testDataReduce$Purchase
 ```{r}
 print(confusionMatrix(data = trainPerformanceData$pred, reference = trainPerformanceData$obs, mode = "prec_recall"))
 ```
-### Train Data Set
+### Test Data Set
 ```{r}
 print(confusionMatrix(data = testPerformanceData$pred, reference = testPerformanceData$obs, mode = "prec_recall"))
 ```

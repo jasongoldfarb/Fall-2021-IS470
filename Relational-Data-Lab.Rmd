@@ -129,13 +129,12 @@ Lets now explore the data and try to answer the following questions using the an
 
 ```{r}
 players <- Master %>% distinct(playerID, nameFirst, nameLast)
-sprintf("Number of players that did not receive a salary: %s", nrow(players))
+playersWithoutSalary <- anti_join(players, Salaries, by = "playerID")
+sprintf("Number of players that did not receive a salary: %s", nrow(playersWithoutSalary))
 ```
 
 ```{r}
-salaryTotalNumberGames <- salaryTotalNumberGames <- players %>% 
-  # Find all players who do not appear in Salaries
-  anti_join(Salaries, by = "playerID") %>% 
+salaryTotalNumberGames <- playersWithoutSalary %>%
   # Join them to Appearances
   left_join(Appearances, by = "playerID") %>% 
   # Calculate total_games for each player
@@ -147,24 +146,22 @@ head(salaryTotalNumberGames, 5)
 ```
 
 ```{r}
-TotalNumberAtBats <- players %>%
-  # Find nonsalaried players
-  anti_join(Salaries, by = "playerID") %>% 
+TotalNumberAtBats <- playersWithoutSalary %>%
   # Join Batting to the nonsalaried players
-  left_join(Batting, by = "playerID") %>% 
+  left_join(Batting, by = "playerID") %>%
   # Group by player
-  group_by(playerID) %>% 
+  group_by(playerID) %>%
   # Sum at-bats for each player
-  summarize(total_at_bat = sum(AB, na.rm = T)) %>% 
+  summarize(total_at_bat = sum(AB, na.rm = T)) %>%
   # Arrange in descending order
   arrange(desc(total_at_bat))
 
 sprintf("Percent of players with no at bats: %s", round(
-  count(filter(TotalNumberAtBats, total_at_bat == 0))/count(TotalNumberAtBats), digits = 3))
+  sum(TotalNumberAtBats$total_at_bat == 0)/nrow(TotalNumberAtBats), digits = 3))
 sprintf("Percent of players with one or more at bats: %s", round(
-  count(filter(TotalNumberAtBats, total_at_bat != 0))/count(TotalNumberAtBats), digits = 3))
+  sum(TotalNumberAtBats$total_at_bat != 0)/nrow(TotalNumberAtBats), digits = 3))
 sprintf("Percent of players with a hundred or more at bats: %s", round(
-  count(filter(TotalNumberAtBats, total_at_bat >= 100))/count(TotalNumberAtBats), digits = 3))
+  sum(TotalNumberAtBats$total_at_bat >= 100)/nrow(TotalNumberAtBats), digits = 3))
 ```
 
 

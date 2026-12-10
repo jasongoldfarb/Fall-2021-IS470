@@ -14,15 +14,23 @@ output:
 https://www.kaggle.com/crowdflower/twitter-airline-sentiment
 https://rpubs.com/iyadaqel/176952
 
+Download the airline sentiment data and place the CSV at `data/Tweets.csv`
+relative to the repository root before running this lab. The dataset is not
+included in this repository.
+
 # Introduction
 
-Your bose has charged you in digging into the flight `tweets` data and determine the main reasons why certian customers have a negative feelings about flying. The purpose of this lab is two fold:
+Your boss has asked you to explore the flight `tweets` data and determine the
+main reasons why certain customers have negative feelings about flying. The
+purpose of this lab is twofold:
 
 - Explore the `tweets` data.
-- Identify if there are any difference in the setiment by airline carier.
-- Determine what are some main reason why customers may have negative feelings about their flying experiences.
+- Identify whether sentiment differs by airline carrier.
+- Determine some main reasons why customers may have negative feelings about
+  their flying experiences.
 
-To complete the lab successfully, run the code and answer all the questions about the predictive analysis completed within the notebook.
+To complete the lab successfully, run the code and answer all the questions
+about the text analysis completed within the notebook.
 
 # Load Packages and Examine Data
 
@@ -36,10 +44,11 @@ library("wordcloud")
 library(reshape2)
 library(plyr)
 library(tm)
+library(skimr)
+library(RColorBrewer)
 
-# Set the working directory to location where you downloaded the tweets data.
-setwd("/Users/jasongoldfarb/Downloads")
-tweets = read.csv('./Tweets.csv')
+tweets <- read.csv("data/Tweets.csv", stringsAsFactors = FALSE)
+negativeTweets <- tweets %>% filter(airline_sentiment == "negative")
 names(tweets)
 ```
 
