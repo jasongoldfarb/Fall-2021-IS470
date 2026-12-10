@@ -31,7 +31,7 @@ To complete the lab successfully, complete the following items listed below:
 
 # Load Packages and Data
 
-The following libraries will be used within the analysis. Remember to install the packages using the `Packages` tab on the right hand side before loading the packages. Also, load in one of the other flight data sets (`airlines`, `airports`, `planes`, `weather`) within this `r` block. 
+The following libraries will be used within the analysis. Remember to install the packages using the `Packages` tab on the right hand side before loading the packages. To explore another dataset, assign it to `flights_data` and adapt the examples to its columns; the provided visualizations expect `arr_delay` and `dep_delay` as in `nycflights13::flights`.
 
 ```{r include=FALSE}
 library(tidyr)
@@ -83,7 +83,7 @@ Now that we have a better understanding of the structure of the data and type of
 **Answer:** 
 
 ```{r}
-flights %>% skimr::skim()
+flights_data %>% skimr::skim()
 
 # Set up for DataExplorer
 #config <- configure_report(
@@ -94,7 +94,7 @@ flights %>% skimr::skim()
 #  add_plot_scatterplot = FALSE,
 #  global_ggtheme = quote(theme_minimal(base_size = 14))
 #)
-#create_report(flights, config = config)
+#create_report(flights_data, config = config)
 ```
 
 ##### The distribution plots are some times hard to read when they presented as a summary. Dig into two columns of interest and discuss what else you learned from the additional plot. Explore the charts and graphs discussed in chapter two of Sharda or chapter 7 of Lander. For example, my assertion that the delay variables for arrival time and departure time do appear to be positively skewed. 
@@ -104,6 +104,6 @@ flights %>% skimr::skim()
 ```{r}
 #Create 2 histograms showing arr_delay and dep_delay across 2013 flights
 par(mfrow=c(1,2))
-hist(flights$arr_delay, main = "Arrival Time Delays")
-hist(flights$dep_delay, main = "Departure Time Delays")
+hist(flights_data$arr_delay, main = "Arrival Time Delays")
+hist(flights_data$dep_delay, main = "Departure Time Delays")
 ```
